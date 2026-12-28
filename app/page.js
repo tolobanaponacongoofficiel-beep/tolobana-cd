@@ -12,7 +12,8 @@ import RateWidget from './components/RateWidget'
 import AgendaMini from './components/AgendaMini'
 import SportMini from './components/SportMini'
 import { saverOn } from '@/lib/saver'
-const SEL = 'title,slug,summary,image_url,published_at,is_demo,categories(name,slug),profiles(name,photo_url),authors(name,photo_url)'
+import { hhmm, dayShort, topTags } from '@/lib/axe'
+const SEL = 'title,slug,summary,image_url,published_at,is_demo,tags,categories(name,slug),profiles(name,photo_url),authors(name,photo_url)'
 const SECTIONS = [
   { title: 'Politique congolaise', slugs: ['politique'] },
   { title: 'Économie et finances', slugs: ['economie', 'finance-et-budget'] },
@@ -59,7 +60,7 @@ export default async function Home({ searchParams }) {
   }
 
   const [{ data: latest }, { data: most }] = await Promise.all([
-    pub().limit(8),
+    pub().limit(14),
     sb.from('articles').select('title,slug,views').eq('status', 'published').lte('published_at', now).order('views', { ascending: false }).limit(5),
   ])
   const hide = new Set(String((await getSettings(sb)).home_hide || '').split(','))
@@ -72,7 +73,7 @@ export default async function Home({ searchParams }) {
       if (f) { hero = { ...f, title: cfg.title?.trim() || f.title, summary: cfg.summary?.trim() || f.summary }; rest = (latest || []).filter(a => a.slug !== f.slug) }
     }
   } catch {}
-  const side = rest.slice(0, 3), recent = rest.slice(3, 7)
+  const side = rest.slice(0, 3), recent = rest.slice(3, 7), flow = rest.slice(0, 6), tags = topTags(latest, 8)
   const used = new Set([hero, ...side].filter(Boolean).map(a => a.slug))
   const sections = (await Promise.all(SECTIONS.map(async s => {
     const ids = idsFor(cats, s.slugs)
@@ -84,12 +85,16 @@ export default async function Home({ searchParams }) {
   return (
     <main className="wrap">
       {!hero && <p className="empty">Aucun article publié pour le moment.</p>}
+      {tags.length > 0 && <div className="axchips" aria-label="Mots-clés du moment">{tags.map(t => <Link key={t} href={`/tag/${encodeURIComponent(t)}`}>{t}</Link>)}</div>}
       {hero && <section className="hero">
         <Link href={`/article/${hero.slug}`} className="hero-main"><Img a={hero} />
-          <div className="hero-text"><Tag a={hero} /><h1>{hero.title}</h1><p>{hero.summary}</p><By a={hero} /></div></Link>
-        <div className="hero-side">{side.map(a => (
-          <Link key={a.slug} href={`/article/${a.slug}`} className="side-item"><Img a={a} />
-            <div><Tag a={a} /><h3>{a.title}</h3><By a={a} /></div></Link>))}</div>
+          <div className="hero-text"><Tag a={hero} /><h1><span className="hl">{hero.title}</span></h1><p>{hero.summary}</p><span className="meta by"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>{fmt(hero.published_at)}</span></div></Link>
+        <aside className="axb" aria-label="En continu">
+          <Link href="/en-continu" className="axb-h"><h2>En continu</h2><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></Link>
+          <ol>{flow.map(a => (<li key={a.slug}><time className="axb-t" dateTime={a.published_at}>{hhmm(a.published_at)}</time>
+            <div><span className="axb-m">{dayShort(a.published_at)}{a.categories?.name ? ` · ${a.categories.name}` : ''}</span>
+              <Link href={`/article/${a.slug}`}><h3>{a.title}</h3></Link></div></li>))}</ol>
+        </aside>
       </section>}
       <StoriesStrip />
       <TvStrip />

@@ -13,6 +13,7 @@ import ListenButton from '../../components/ListenButton'
 import AdSlot from '../../components/AdSlot'
 import FactBadge from '../../components/FactBadge'
 import { saverOn } from '@/lib/saver'
+import { catColor } from '@/lib/axe'
 import { getSettings, channelUrl } from '@/lib/settings'
 import { FACT, FACT_RATING, isFact } from '@/lib/fact'
 import '../../components/phase10.css'
@@ -23,7 +24,7 @@ import '../../components/extras.css'
 import '../../components/phase8.css'
 
 async function load(slug) {
-  const { data } = await supabaseServer().from('articles').select('*,categories(name),profiles(name,photo_url),authors(id,name,title,photo_url)').eq('slug', slug).eq('status', 'published').lte('published_at', new Date().toISOString()).single()
+  const { data } = await supabaseServer().from('articles').select('*,categories(name,slug),profiles(name,photo_url),authors(id,name,title,photo_url)').eq('slug', slug).eq('status', 'published').lte('published_at', new Date().toISOString()).single()
   return data
 }
 export async function generateMetadata({ params }) {
@@ -77,9 +78,13 @@ export default async function ArticlePage({ params }) {
       {claimLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(claimLd).replace(/</g, '\\u003c') }} />}
       <ReadingProgress />
       <PartnerBanner />
-      <span className="tag">{a.categories?.name}{a.is_demo ? ' · DÉMO' : ''}</span>
-      <h1>{a.title}</h1>
-      {a.subtitle && <p className="deck">{a.subtitle}</p>}
+      <nav className="crumbs" aria-label="Fil d’Ariane"><Link href="/" aria-label="Accueil"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z" /></svg></Link><span>/</span>{a.categories?.slug ? <Link href={`/?rubrique=${a.categories.slug}`}>{a.categories.name}</Link> : <span>Article</span>}</nav>
+      <header className="axa-head" style={{ '--cc': catColor(a.categories?.slug) }}>
+        <span className="axa-cat">{a.categories?.name}{a.is_demo ? ' · DÉMO' : ''}</span>
+        {a.tags?.length > 0 && <div className="axa-tags">{a.tags.slice(0, 6).map(t => <Link key={t} href={`/tag/${encodeURIComponent(t)}`}>{t}</Link>)}</div>}
+        <h1>{a.title}</h1>
+        {a.subtitle && <p className="deck">{a.subtitle}</p>}
+      </header>
       <div className="byline">
         <Avatar name={name} url={writer?.photo_url || a.profiles?.photo_url} />
         <div><Link href={href}>{name}</Link>{writer?.title && <span className="role">{writer.title}</span>}<time dateTime={a.published_at}>{when}</time><span className="role">{mins} min de lecture</span>{a.last_update_at && <span className="role updated">Mis à jour le {new Date(a.last_update_at).toLocaleString('fr-FR', { timeZone: 'Africa/Kinshasa', dateStyle: 'long', timeStyle: 'short' })}</span>}</div>
