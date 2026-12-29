@@ -287,3 +287,14 @@ html:root body .comments .meta{font-size:.76rem}
 html:root body .comments .cm-actions{display:flex;gap:14px;margin-top:6px;font-size:.78rem}
 html:root body .comments .cm-actions summary,html:root body .comments .cm-actions .link{font-size:.78rem;font-weight:600;color:#0f4c9c;cursor:pointer;background:none;border:0;padding:0}
 html[data-theme=dark]:root body .comments .cm-actions summary,html[data-theme=dark]:root body .comments .cm-actions .link{color:#8db9f5}
+
+/* ===== Nos partenaires : logos plus grands, cartes propres ===== */
+html:root body .partners{background:transparent;border-top:1px solid var(--line);margin-top:34px;padding:26px 0 10px}
+html:root body .partners h2{margin:0 0 16px;font:800 .8rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#6b7482}
+html[data-theme=dark]:root body .partners h2{color:#98a2b3}
+html:root body .partner-row{display:flex;flex-wrap:wrap;gap:14px}
+html:root body .partner{display:flex;align-items:center;justify-content:center;height:auto;min-width:0;max-width:100%;padding:14px 22px;background:var(--ax-g);border:1px solid var(--line);border-radius:12px;font-weight:700;color:inherit;transition:border-color .15s,transform .15s}
+html[data-theme=dark]:root body .partner{background:#131a26;border-color:#26324a}
+html:root body a.partner:hover{border-color:#0f4c9c;transform:translateY(-2px)}
+html:root body .partner img{height:84px;width:auto;max-width:100%;max-height:none;object-fit:contain;border-radius:4px}
+@media(max-width:600px){html:root body .partner{padding:10px 14px;flex:1 1 calc(50% - 14px)}html:root body .partner img{height:68px}}
