@@ -1,8 +1,8 @@
 # Phase 34 — Habillage « AXE média » (garde l'identité Tolobana)
 
-Police Schibsted Grotesk (Google Fonts, via next/font), fond blanc / noir #0e0f12, jaune #fff200.
+Police Schibsted Grotesk, fond blanc / bleu nuit, bleu sobre (#0f4c9c) à la place du jaune.
 
-- En-tête : logo sur carré jaune, menu en majuscules, grosse barre jaune dessous (mobile : logo centré, menu en défilement).
+- En-tête épuré : logo, recherche, interrupteur clair/sombre. Les services sont dans le bouton « Plus » du menu ; « Mon espace » est retiré (accès par le pied de page).
 - Accueil : puces de mots-clés du moment, titre de la une surligné en jaune, panneau gris « En continu » (heures sur fond jaune, trait jaune).
 - Article : fil d'Ariane, liseré de couleur selon la rubrique, étiquette de rubrique colorée, mots-clés en puces, grand titre, chapeau gris.
 - Bandeau rouge « URGENT » (dernier article « Dernière minute » de moins de 48 h), fermable.

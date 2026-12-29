@@ -7,7 +7,6 @@ import Partners from './components/Partners'
 import HeaderSearch from './components/HeaderSearch'
 import MainNav from './components/MainNav'
 import { parseMenuLinks } from '@/lib/wp'
-import ServicesMenu from './components/ServicesMenu'
 import Script from 'next/script'
 import JoinBlock from './components/JoinBlock'
 import PwaRegister from './components/PwaRegister'
@@ -51,7 +50,7 @@ export async function generateMetadata() {
     verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } : undefined,
   }
 }
-export const viewport = { themeColor: '#fff200' }
+export const viewport = { themeColor: '#0f4c9c' }
 const THEME_SCRIPT = "(function(){try{var t=localStorage.getItem('tolobana-theme');if(!t)t='light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})()"
 const ax = Schibsted_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800', '900'], variable: '--f-ax', display: 'swap' })
 
@@ -86,21 +85,15 @@ export default async function RootLayout({ children }) {
       <RatesBar settings={set} />
       <header className="axh">
         <div className="wrap axh-in">
+          <div className="axh-l"><HeaderSearch /></div>
           <Link href="/" className="brand axh-logo" aria-label={org}><img src="/logo.png" alt={org} /></Link>
           <div className="axh-nav">
             <MainNav
               primary={[{ href: '/', label: 'La Une' }, { href: '/en-continu', label: 'En continu' }, { href: '/direct-foot', label: 'Direct Foot' }, { href: '/sport', label: 'Sport' }, ...list.slice(0, MAIN_COUNT).map(c => ({ href: `/?rubrique=${c.slug}`, label: c.name })), ...extra]}
-              moreLabel="Rubriques"
-              groups={[{ title: 'Rubriques', items: list.slice(MAIN_COUNT).map(c => ({ href: `/?rubrique=${c.slug}`, label: c.name })) }]} />
+              moreLabel="Plus"
+              groups={[{ title: 'Rubriques', items: list.slice(MAIN_COUNT).map(c => ({ href: `/?rubrique=${c.slug}`, label: c.name })) }, { title: 'Services', items: [{ href: '/tv', label: 'Tolobana TV' }, { href: '/stories', label: 'Stories' }, { href: '/dossiers', label: 'Dossiers' }, { href: '/verification', label: 'Vérification' }, { href: '/meteo', label: 'Météo' }, { href: '/taux', label: 'Taux de change' }, { href: '/agenda', label: 'Agenda' }, { href: '/favoris', label: 'Mes favoris' }, { href: '/alertes', label: 'Alertes info' }, { href: '/annoncer', label: 'Annoncer chez nous' }, { href: '/contact', label: 'Contact' }] }]} />
           </div>
-          <div className="axh-l"><HeaderSearch /></div>
-          <div className="axh-r">
-            <ServicesMenu />
-            <PrefsButtons only="theme" />
-            {staff ? <Link href="/dashboard" className="btn gold hdr-cta">Mon espace</Link>
-              : user ? <form action={signOut} className="hdr-cta"><button className="btn ghost light sm">Déconnexion</button></form>
-              : null}
-          </div>
+          <div className="axh-r"><PrefsButtons only="theme" /></div>
         </div>
         <div className="axh-bar" aria-hidden="true" />
       </header>
