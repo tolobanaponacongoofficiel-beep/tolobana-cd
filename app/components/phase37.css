@@ -1,0 +1,18 @@
+/* Phase 37 : bandeau « Restez informé » compact */
+.jn{padding:22px 0 4px}
+.jn h2{margin:0 0 10px;font:800 1.05rem var(--sans,system-ui);letter-spacing:-.01em}
+.jn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:900px){.jn-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.jn-it{position:relative;display:flex;align-items:center;gap:11px;min-width:0;padding:11px 12px;background:var(--ax-g,#f3f5f8);border:1px solid var(--line,#e2e4e8);border-radius:10px;color:inherit;transition:border-color .15s,transform .15s}
+html[data-theme=dark] .jn-it{background:#131a26;border-color:#232d3f}
+.jn-it:hover{border-color:#0f4c9c;transform:translateY(-1px)}
+html[data-theme=dark] .jn-it:hover{border-color:#2f6fd0}
+.jn-ic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.jn-ic svg{width:18px;height:18px}
+.jn-ic.wa{background:#1fa855}.jn-ic.tip{background:#0f4c9c}.jn-ic.al{background:#6b5bd6}.jn-ic.job{background:#c27a10}
+.jn-tx{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.jn-tx b{font:700 .88rem var(--sans,system-ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jn-tx small{font:400 .74rem var(--sans,system-ui);color:#6b7482;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme=dark] .jn-tx small{color:#98a2b3}
+.jn-out{position:absolute;top:7px;right:8px;color:#8a919c}.jn-out svg{width:13px;height:13px}
+@media(max-width:420px){.jn-it{padding:9px 10px;gap:9px}.jn-ic{width:30px;height:30px}.jn-ic svg{width:16px;height:16px}.jn-tx b{font-size:.82rem}.jn-tx small{font-size:.7rem}}

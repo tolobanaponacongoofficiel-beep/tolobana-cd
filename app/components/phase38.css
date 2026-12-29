@@ -1,0 +1,45 @@
+/* Phase 38 : partage, « vous a servi ? » et « écouter » en version compacte */
+.sb{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.sb-l{font:700 .74rem var(--sans,system-ui);letter-spacing:.08em;text-transform:uppercase;color:#6b7482;margin-right:2px}
+html[data-theme=dark] .sb-l{color:#98a2b3}
+.sb-b{width:34px;height:34px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;color:#fff;cursor:pointer;box-shadow:none;transition:transform .15s,filter .15s}
+.sb-b svg{width:17px;height:17px}
+.sb-b:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.sb-b.wa{background:#1fa855}.sb-b.fb{background:#2f6fd0}.sb-b.in{background:#0e5a99}.sb-b.x{background:#111}
+html[data-theme=dark] .sb-b.x{background:#2a2f3a}
+.sb-b.more{background:var(--ax-g,#eef1f5);color:#44505f;border:1px solid var(--line,#dde3ea)}
+html[data-theme=dark] .sb-b.more{background:#1a2230;color:#c9d3e0;border-color:#2b364a}
+.sb-msg{font:600 .78rem var(--sans,system-ui);color:#1fa855}
+/* « Cet article vous a servi ? » */
+html:root body .share10{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;margin:8px 0;background:var(--ax-g,#f3f5f8);border:0;border-radius:8px}
+html:root body .share10 .lead{flex:1 1 100%;margin:0 0 2px;font:600 .82rem var(--sans,system-ui);color:#5b6675}
+html[data-theme=dark] body .share10 .lead{color:#a9b3c2}
+html:root body .share10 .btn,html:root body .share10 button{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;font:700 .8rem var(--sans,system-ui);border-radius:6px;min-height:0;line-height:1.2}
+html:root body .share10 .btn.wa{background:#1fa855;color:#fff;border:0}
+html:root body .share10 .btn.wa-line,html:root body .share10 button{background:transparent;border:1px solid var(--line,#cfd6df);color:inherit}
+html:root body .share10 svg{width:15px;height:15px}
+/* Écouter */
+.ls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ls-b{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line,#cfd6df);background:transparent;color:inherit;font:700 .8rem var(--sans,system-ui);cursor:pointer}
+.ls-b.main{background:#0f4c9c;border-color:#0f4c9c;color:#fff}
+html[data-theme=dark] .ls-b.main{background:#2f6fd0;border-color:#2f6fd0}
+.ls-b:hover{filter:brightness(1.08)}
+.ls .lbar{flex:1 1 80px;max-width:180px;height:3px;border-radius:2px;background:var(--line,#dde3ea);overflow:hidden}
+.ls .lbar span{display:block;height:100%;background:#0f4c9c;transition:width .4s}
+.ls .st{font:500 .76rem var(--sans,system-ui);color:#6b7482}
+html[data-theme=dark] .ls .st{color:#98a2b3}
+/* Stories : vignettes compactes */
+html:root body .st .st-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.st .st-row::-webkit-scrollbar{display:none}
+.st .st-item{flex:0 0 auto;width:136px;scroll-snap-align:start}
+@media(min-width:700px){.st .st-item{width:168px}}
+@media(min-width:1100px){.st .st-item{width:184px}}
+.st-card{position:relative;display:block;aspect-ratio:3/4.3;overflow:hidden;border-radius:10px;background:#0f1a2b;color:#fff}
+.st-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.st-card:hover img{transform:scale(1.04)}
+.st-fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(5,12,24,.55) 62%,rgba(5,12,24,.92) 100%)}
+.st-tx{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:5px;padding:10px 10px 11px}
+.st-tx em{align-self:flex-start;font:700 .56rem var(--sans,system-ui);font-style:normal;letter-spacing:.07em;text-transform:uppercase;background:rgba(15,76,156,.92);padding:3px 6px;border-radius:3px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-tx b{font:700 .8rem/1.25 var(--sans,system-ui);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+html:root body .st .sec-head{margin:22px 0 10px}
+html:root body .st .sec .badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#0f4c9c;color:#fff;font:700 .68rem var(--sans,system-ui);vertical-align:middle;margin-left:6px}
