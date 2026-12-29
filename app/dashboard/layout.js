@@ -1,4 +1,5 @@
 import '../components/phase15.css'
+import '../components/dashboard.css'
 import { redirect } from 'next/navigation'
 import { getUserAndRole, atLeast } from '@/lib/supabase/server'
 import { signOut } from '../login/actions'
