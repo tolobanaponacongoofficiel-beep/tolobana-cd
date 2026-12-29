@@ -70,6 +70,9 @@ export default async function RootLayout({ children }) {
   const { data: cats } = await sb.from('categories').select('name,slug').eq('show_in_menu', true).is('parent_id', null).order('position')
   const { data: breaking } = await sb.from('articles').select('title,slug,image_url,published_at').eq('status', 'published').eq('is_breaking', true)
     .lte('published_at', new Date().toISOString()).order('published_at', { ascending: false }).limit(8)
+  // Bandeau défilant du pied de page : messages propres au site (réglage « footer_marquee », phrases séparées par |).
+  const mq = (String(set.footer_marquee || '').split('|').map(x => x.trim()).filter(Boolean).length ? String(set.footer_marquee).split('|').map(x => x.trim()).filter(Boolean)
+    : [set.tagline || 'L’information au cœur de l’actualité', `${org} · Officiel`, 'Envoyez-nous vos informations sur WhatsApp', 'Rejoignez notre chaîne WhatsApp', 'Activez les alertes info sur votre téléphone', 'Offres d’emploi en RDC sur Média Congo']).slice(0, 12)
   const urgent = (breaking || []).find(b => Date.now() - new Date(b.published_at).getTime() < 48 * 3600 * 1000) || null
   const date = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Kinshasa' })
   const list = (cats || []).filter(c => !['videos', 'tolobana-tv'].includes(c.slug))
@@ -105,7 +108,9 @@ export default async function RootLayout({ children }) {
       <Partners />
       <footer className="axf"><div className="wrap">
         <div className="axf-top">
-          <div className="axf-brand"><img src="/logo.png" alt={org} /><p>{set.tagline || "L’information au cœur de l’actualité."}</p></div>
+          <div className="axf-brand"><img src="/logo.png" alt={org} />
+            <div className="axf-mq" aria-label="Messages de la rédaction"><div className="axf-mq-track">{[0, 1].map(n => (
+              <div key={n} className="axf-mq-row" aria-hidden={n ? 'true' : undefined}>{mq.map((t, i) => <span key={i}>{t}</span>)}</div>))}</div></div></div>
           <div className="axf-cta">
             {channel && <a href={channel} target="_blank" rel="noopener noreferrer" className="axf-y">Suivre sur WhatsApp</a>}
             <Link href="/alertes" className="axf-o"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4" /></svg>Recevoir les alertes</Link>
