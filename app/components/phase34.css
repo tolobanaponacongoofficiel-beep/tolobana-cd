@@ -263,3 +263,27 @@ html:root body .axh-logo img{height:100%!important;width:auto!important;max-widt
 html:root body .axf-brand img{height:58px!important;width:auto!important;max-width:none!important;background:#ffd400;padding:5px 11px;border-radius:6px;object-fit:contain;filter:drop-shadow(0 0 .6px rgba(0,0,0,.7))}
 @media(max-width:900px){html:root body .axh-logo{height:44px;margin:0;padding:3px 8px}}
 @media(max-width:600px){html:root body .axf-brand img{height:48px!important}}
+
+/* ===== Signature du pied de page : sobre (plus de jaune) ===== */
+html:root body footer.axf .credit-line{margin:6px 0 0;padding-top:14px;border-top:1px solid #2b2d33;justify-content:center;color:#9aa5b5;font-size:.8rem}
+html:root body footer.axf a.credit{color:#dbe4f0;font-weight:600;font-size:.82rem;padding:5px 12px 5px 9px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);border-radius:999px}
+html:root body footer.axf a.credit svg{width:16px;height:16px;color:#3ccf7a}
+html:root body footer.axf a.credit:hover{background:#fff;color:#0c111b;border-color:#fff}
+html:root body footer.axf a.credit:hover svg{color:#128c4a}
+
+/* ===== Commentaires : compacts ===== */
+html:root body .comments{margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
+html:root body .comments h2{font-size:1.1rem;font-weight:800;margin:0 0 10px}
+html:root body .comments .cm-form{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+html:root body .comments textarea{min-height:64px;padding:10px 12px;font:400 .92rem/1.5 var(--sans);border:1px solid var(--line);border-radius:8px;background:var(--ax-g);color:inherit;resize:vertical}
+html[data-theme=dark]:root body .comments textarea{background:#111827;border-color:#26324a}
+html:root body .comments textarea:focus{outline:2px solid #2f6fd0;outline-offset:1px}
+html:root body .comments .cm-form .btn{align-self:flex-start;width:auto;padding:8px 20px;font-size:.84rem;font-weight:700;border-radius:6px;background:#0f4c9c;color:#fff;border:0}
+html[data-theme=dark]:root body .comments .cm-form .btn{background:#2f6fd0}
+html:root body .comments .cm{padding:12px 0;border-bottom:1px solid var(--line)}
+html:root body .comments .cm.child{margin-left:18px;padding-left:12px;border-left:2px solid var(--line);border-bottom:0}
+html:root body .comments .cm p{margin:4px 0 0;font-size:.94rem;line-height:1.55}
+html:root body .comments .meta{font-size:.76rem}
+html:root body .comments .cm-actions{display:flex;gap:14px;margin-top:6px;font-size:.78rem}
+html:root body .comments .cm-actions summary,html:root body .comments .cm-actions .link{font-size:.78rem;font-weight:600;color:#0f4c9c;cursor:pointer;background:none;border:0;padding:0}
+html[data-theme=dark]:root body .comments .cm-actions summary,html[data-theme=dark]:root body .comments .cm-actions .link{color:#8db9f5}
