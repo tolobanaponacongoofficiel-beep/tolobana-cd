@@ -38,12 +38,12 @@ export default async function Overview({ searchParams }) {
         </form>))}
     </section>}
 
-    <section className="panel"><h2>Mes articles</h2>
+    <section className="panel"><div className="mine-head"><h2>Mes articles</h2>{mine?.length > 0 && <Link href="/dashboard/articles" className="mine-all">Tout voir <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></Link>}</div>
       {!mine?.length && <p className="meta">Vous n’avez pas encore écrit d’article.</p>}
       {(mine || []).map(a => (
-        <div key={a.id} className="qrow"><div>{a.status === 'published' ? <Link href={`/article/${a.slug}`}><b>{a.title}</b></Link> : <b>{a.title}</b>}</div>
-          <span className={`chip ${a.status}`}>{STATUS[a.status] || a.status}</span></div>))}
-      {mine?.length > 0 && <p style={{ margin: '12px 0 0' }}><Link href="/dashboard/articles" className="btn ghost sm">Voir et modifier mes articles</Link></p>}
+        <div key={a.id} className="qrow mine-row"><div className="mine-t">{a.status === 'published' ? <Link href={`/article/${a.slug}`}><b>{a.title}</b></Link> : <b>{a.title}</b>}</div>
+          <span className={`chip ${a.status}`}>{STATUS[a.status] || a.status}</span>
+          {(editor || a.status !== 'published') && <Link href={`/dashboard/articles/${a.id}`} className="mine-edit" aria-label={`Modifier : ${a.title}`} title="Modifier"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg><span>Modifier</span></Link>}</div>))}
     </section>
   </>)
 }
