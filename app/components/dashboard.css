@@ -1,6 +1,6 @@
 /* Phase 42 : espace rédaction, mobile et ordinateur */
-html:root body .dash{--d-bg:#fff;--d-bg2:#f4f6fa;--d-line:#e3e8f0;--d-ink:#0c111b;--d-mut:#5d6878;--d-b:#0f4c9c;--d-bs:#e9f0fa;--d-sh:0 1px 2px rgba(12,17,27,.05),0 6px 20px rgba(12,17,27,.05)}
-html[data-theme=dark]:root body .dash{--d-bg:#121a28;--d-bg2:#0e1522;--d-line:#243044;--d-ink:#eef2f8;--d-mut:#93a1b6;--d-b:#4f93e8;--d-bs:#16253d;--d-sh:none}
+html:root body .dash{--d-bg:#fff;--d-bg2:#f4f6fa;--d-line:#e3e8f0;--d-ink:#0c111b;--d-mut:#5d6878;--d-b:#0f4c9c;--d-btn:#0f4c9c;--d-bs:#e9f0fa;--d-sh:0 1px 2px rgba(12,17,27,.05),0 6px 20px rgba(12,17,27,.05)}
+html[data-theme=dark]:root body .dash{--d-bg:#121a28;--d-bg2:#0e1522;--d-line:#243044;--d-ink:#eef2f8;--d-mut:#93a1b6;--d-b:#4f93e8;--d-btn:#2f6fd0;--d-bs:#16253d;--d-sh:none}
 html:root body .dash{display:grid!important;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start;padding-top:22px;padding-bottom:40px;font-family:var(--sans)}
 html:root body .dash-side{position:sticky;top:78px;background:var(--d-bg)!important;border:1px solid var(--d-line)!important;border-radius:16px!important;padding:14px!important;box-shadow:var(--d-sh);display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 96px);overflow:auto}
 html:root body .dash .who{display:flex;align-items:center;gap:12px;padding:4px 4px 12px;border-bottom:1px solid var(--d-line)!important;margin:0!important}
@@ -18,9 +18,9 @@ html:root body .dash-main{min-width:0}
 html:root body .dash-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px!important}
 html:root body .dash-head h1{margin:0;font:800 1.55rem/1.15 var(--sans);letter-spacing:-.015em;color:var(--d-ink)}
 html:root body .dash-head .btn{white-space:nowrap}
-html:root body .dash .btn{border-radius:10px;font:600 .88rem var(--sans);padding:10px 16px;background:var(--d-b);color:#fff;border:0}
+html:root body .dash .btn{border-radius:10px;font:600 .88rem var(--sans);padding:10px 16px;background:var(--d-btn);color:#fff!important;border:0}
 html:root body .dash .btn.sm{padding:7px 12px;font-size:.8rem}
-html:root body .dash .btn.ghost{background:transparent;color:var(--d-ink);border:1px solid var(--d-line)}
+html:root body .dash .btn.ghost{background:transparent;color:var(--d-ink)!important;border:1px solid var(--d-line)}
 html:root body .dash .btn.red{background:#b3281d;color:#fff}
 html:root body .dash .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 20px!important}
 html:root body .dash .stats>div{position:relative;display:flex!important;flex-direction:column;gap:4px;padding:16px 18px!important;background:var(--d-bg)!important;border:1px solid var(--d-line)!important;border-radius:14px!important;box-shadow:var(--d-sh);overflow:hidden}
@@ -34,7 +34,7 @@ html:root body .dash .panel>h2::before,html:root body .dash .panel>h2::after{dis
 html:root body .dash .meta{color:var(--d-mut);font-size:.86rem}
 html:root body .dash .qrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--d-line)}
 html:root body .dash .qrow:last-of-type{border-bottom:0}
-html:root body .dash .qrow>div:first-child{display:grid;gap:2px;min-width:0}
+html:root body .dash .qrow>div:first-of-type{display:grid;gap:2px;min-width:0}
 html:root body .dash .qrow b{font-weight:600;font-size:.94rem;color:var(--d-ink);overflow-wrap:anywhere}
 html:root body .dash .qrow a{text-decoration:none;color:inherit}html:root body .dash .qrow a:hover b{color:var(--d-b)}
 html:root body .dash .acts{display:flex;gap:6px;flex-wrap:wrap}
@@ -55,7 +55,7 @@ html:root body .dash .notice{border-radius:12px;margin:0 0 14px}
   html:root body .dash-nav{grid-column:1/-1;flex-direction:row;overflow-x:auto;gap:6px;padding:2px 0 4px;margin:0 -2px!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-top:1px solid var(--d-line);padding-top:10px}
   html:root body .dash-nav::-webkit-scrollbar{display:none}
   html:root body .dash-nav a{flex:none;white-space:nowrap;padding:8px 14px;border-radius:99px;background:var(--d-bg2)!important;box-shadow:none!important}
-  html:root body .dash-nav a.on{background:var(--d-b)!important;color:#fff!important}
+  html:root body .dash-nav a.on{background:var(--d-btn)!important;color:#fff!important}
   html:root body .dash-head h1{font-size:1.3rem}
   html:root body .dash .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   html:root body .dash .stats>div{padding:14px!important}

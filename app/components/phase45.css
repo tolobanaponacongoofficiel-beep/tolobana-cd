@@ -1,0 +1,111 @@
+/* Phase 45 : harmonisation générale du site (titres, filtres, boutons, formulaires, contrastes, mobile).
+   Chargé en dernier : il aligne toutes les pages sur le style bleu sobre de l'accueil. */
+html:root body{--hx:#0f4c9c;--hx-soft:#e9f0fa;--surf-2:#f3f5f8;--line-2:#d5dbe5}
+html[data-theme=dark]:root body{--hx:#2f6fd0;--hx-soft:#16253d;--surf-2:#121a28;--line-2:#2b3850}
+
+/* ---------- 1. Titres de page : même style partout ---------- */
+html:root body h1.sec{border:0!important;padding:0!important;margin:0!important;font:800 1.6rem/1.2 var(--sans);text-transform:none!important;letter-spacing:-.015em;color:var(--ink)}
+html:root body h1.sec::before{display:none!important;content:none!important}
+html:root body h1.sec::after{content:"";display:block;width:46px;height:6px;background:var(--ax-y,#0f4c9c);margin-top:9px}
+html:root body .sec-head{margin:22px 0 14px}
+html:root body .sec-head a{color:var(--hx);font-weight:600}
+html:root body .info-page h1,html:root body .author-head h1{font:800 1.7rem/1.2 var(--sans);letter-spacing:-.015em}
+html:root body .info-page h2{font:700 1.12rem/1.3 var(--sans);color:var(--ink);margin:1.8em 0 .5em}
+html:root body .info-page p,html:root body .info-page li{font-size:1rem;line-height:1.7}
+html:root body .info-page{padding:26px 28px;border:1px solid var(--line);border-radius:16px;box-shadow:none}
+html[data-theme=dark]:root body .info-page{background:var(--surf-2)}
+html:root body .wx-h,html:root body .sub{font:700 1.1rem/1.3 var(--sans);color:var(--ink);margin:26px 0 10px}
+
+/* ---------- 2. Filtres et onglets en pastilles : un seul style ---------- */
+html:root body :is(.wx-cities button,.ag-cats a,.sp-comps a,.sp-tabs a){flex:none;display:inline-flex;align-items:center;border:1px solid var(--line-2);background:transparent;color:var(--ink);border-radius:99px;font:600 .82rem var(--sans);padding:7px 14px;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+html:root body :is(.wx-cities button,.ag-cats a,.sp-comps a,.sp-tabs a):hover{border-color:var(--hx);color:var(--hx)}
+html:root body :is(.wx-cities button.on,.ag-cats a.on,.sp-comps a.on,.sp-tabs a.on,.sp-days a.on){background:var(--hx);border-color:var(--hx);color:#fff}
+html:root body .sp-days a{border:1px solid var(--line-2);background:transparent;border-radius:12px;color:var(--ink)}
+html:root body .sp-days a:hover{border-color:var(--hx)}
+html:root body .sp-tabs a{border-radius:99px}
+html[data-theme=dark]:root body :is(.sp-comps a.on,.sp-days a.on,.sp-tabs a.on){background:var(--hx);border-color:var(--hx);color:#fff}
+html:root body .sp-comps,html:root body .sp-days,html:root body .ag-cats,html:root body .wx-cities{scrollbar-width:none}
+html:root body :is(.sp-comps,.sp-days,.ag-cats,.wx-cities)::-webkit-scrollbar{display:none}
+
+/* Bandeau Sport / Direct Foot : bleu comme le reste du site */
+html:root body .sp-hero{background:linear-gradient(135deg,#0c2a52,#0f4c9c)!important;border:0!important;border-radius:16px;margin:6px 0 14px}
+html:root body .sp-hero::before,html:root body .sp-hero::after{display:none!important}
+html:root body .sp-hero h1{font:800 clamp(1.5rem,4.5vw,2rem)/1.15 var(--sans)!important;letter-spacing:-.015em}
+html:root body .sp-hero p{color:#cfe0f7}
+html:root body .sp-hero-in{padding:22px 24px}
+html:root body .sp-crumb,html:root body .sp-crumb a{color:#cfe0f7!important}
+html:root body .sq-group h3,html:root body .tl-min{color:var(--hx)}
+html[data-theme=dark]:root body :is(.sq-group h3,.tl-min){color:#7fb0f0}
+
+/* ---------- 3. Boutons ---------- */
+html:root body .btn{border-radius:10px;font-weight:600;background:var(--hx);color:#fff}
+html:root body a.btn,html:root body button.btn{color:#fff}
+html:root body .btn:hover{filter:brightness(1.1);background:var(--hx)}
+html:root body .btn.ghost,html:root body a.btn.ghost,html:root body button.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line-2)}
+html:root body .btn.ghost:hover{background:var(--surf-2);filter:none}
+html:root body .btn.gray,html:root body a.btn.gray{background:#556072;color:#fff}
+html[data-theme=dark]:root body .btn.gray{background:#3a465b}
+html:root body .btn.red{background:#b3281d}
+html:root body .btn.gold,html:root body a.btn.gold{background:#ffd400;color:#0c111b}
+html:root body .btn.sm{padding:7px 13px}
+html:root body .btn.wa,html:root body a.btn.wa{background:#168a47;color:#fff}
+
+/* ---------- 4. Formulaires ---------- */
+html:root body .wrap :is(input,textarea,select):not(.ed2 *):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]){border:1px solid var(--line-2);border-radius:10px;padding:11px 13px;background:var(--surf-2);color:var(--ink);font-size:1rem;transition:border-color .15s,box-shadow .15s}
+html:root body .wrap :is(input,textarea,select):not(.ed2 *):not([type=checkbox]):not([type=radio]):focus{outline:0;border-color:var(--hx);box-shadow:0 0 0 3px color-mix(in srgb,var(--hx) 22%,transparent)}
+html:root body .wrap :is(input,textarea)::placeholder{color:#8b95a5}
+html:root body label{font-weight:600;font-size:.86rem;color:var(--ink)}
+html:root body form.f{max-width:680px}
+html:root body fieldset{border:1px solid var(--line-2);border-radius:12px}
+html[data-theme=dark]:root body .panel{background:var(--surf-2)}
+
+/* ---------- 5. Messages et textes ---------- */
+html:root body .notice{border-radius:12px}
+html[data-theme=dark]:root body .notice.ok{background:#12301f;color:#7fdca4;border-color:#1d4d31}
+html[data-theme=dark]:root body .notice.bad{background:#3a1713;color:#f4a39b;border-color:#5a241d}
+html[data-theme=dark]:root body .err{color:#ff9a91}
+html:root body .empty{color:var(--muted,#667);padding:20px 0}
+html[data-theme=dark]:root body .empty{color:#9aa7ba}
+html[data-theme=dark]:root body .ck-hint li,html[data-theme=dark]:root body .panel li{color:inherit}
+html:root body .badge,html:root body .mtabs a span,html:root body .vc-meta{font-size:.72rem}
+html:root body .vc-live{font-size:.66rem}
+html:root body .ticker-label{font-size:.72rem}
+
+/* ---------- 6. Accueil et listes d'articles ---------- */
+@media(min-width:960px){
+  html:root body .cols>*:last-child:not(:first-child){position:sticky;top:84px;align-self:start}
+  html:root body .cols .grid4,html:root body .cols .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  /* la première carte reste grande, les suivantes deviennent des lignes compactes */
+  html:root body .wrap:not(.dash) :is(.grid4,.grid){display:flex;flex-direction:column;gap:0}
+  html:root body .wrap:not(.dash) :is(.grid4,.grid)>.card:not(:first-child){display:grid!important;grid-template-columns:minmax(0,1fr) 104px;gap:14px;align-items:center;padding:13px 0!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+  html:root body .wrap:not(.dash) :is(.grid4,.grid)>.card:not(:first-child) .media{order:2}
+  html:root body .wrap:not(.dash) :is(.grid4,.grid)>.card:not(:first-child) .media :is(.thumb,.ph){aspect-ratio:1/1;border-radius:10px;height:auto}
+  html:root body .wrap:not(.dash) :is(.grid4,.grid)>.card:not(:first-child) .in{padding:0!important}
+  html:root body .wrap:not(.dash) :is(.grid4,.grid)>.card:not(:first-child) h3{font-size:.95rem;line-height:1.3;margin:.25rem 0}
+  html:root body .wrap:not(.dash) :is(.grid4,.grid)>.card:first-child{margin-bottom:6px}
+  html:root body h1.sec{font-size:1.4rem}
+  html:root body .info-page{padding:20px 18px}
+  html:root body .sp-hero-in{padding:18px}
+}
+
+/* ---------- 7. En continu, Les plus lus : même police et même accent que le reste ---------- */
+html:root body .ec-head h2{font:800 1.2rem/1.2 var(--sans);text-transform:none;letter-spacing:-.01em;color:var(--ink)}
+html:root body .ec-head a{color:var(--hx)}
+html:root body .ec-day h3{font:700 .76rem var(--sans);letter-spacing:.05em}
+html:root body .ec-day time{color:var(--hx)}
+html:root body .ec-day li a{font:600 .98rem/1.35 var(--sans)}
+html:root body .ec-day li a:hover{color:var(--hx)}
+html:root body .ec-cat{color:#55595f;font-weight:700}
+html[data-theme=dark]:root body .ec-cat{color:#b6b9bf}
+html:root body .encontinu{border-top-color:var(--hx)}
+html:root body .most li::before{color:var(--hx)}
+html[data-theme=dark]:root body .most li::before{color:#7fb0f0}
+
+/* ---------- 8. Espace rédaction : cartes de stories et boutons qui ne débordent plus ---------- */
+html:root body .stories-grid.dash>div{min-width:0}
+html:root body .stories-grid.dash>div>div{flex-wrap:wrap;gap:6px!important}
+html:root body .stories-grid.dash .btn.sm{padding:6px 11px}
+html:root body .share10 .btn.wa,html:root body .share10 a.btn.wa{background:#168a47;color:#fff}
+html:root body .ck li>span:first-child,html:root body .checklist li>span:first-child{color:#6b7788}
