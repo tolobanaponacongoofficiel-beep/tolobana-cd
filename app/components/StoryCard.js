@@ -25,7 +25,7 @@ export default function StoryCard({ s, org, siteUrl, actions = true }) {
   return (
     <div className="story-wrap">
       {href ? <Link href={href} aria-label={s.title}>{face}</Link> : face}
-      {actions && <StoryActions story={{ id: s.id, title: s.title, kicker: s.kicker, image_url: s.image_url, stat1_value: s.stat1_value, stat1_label: s.stat1_label, stat2_value: s.stat2_value, stat2_label: s.stat2_label }}
+      {actions && <StoryActions story={{ id: s.id, title: s.title, kicker: s.kicker, image_url: s.image_url, stat1_value: s.stat1_value, stat1_label: s.stat1_label, stat2_value: s.stat2_value, stat2_label: s.stat2_label, summary: s.summary || '' }}
         url={href ? `${siteUrl}${href}` : `${siteUrl}/stories`} org={org} />}
     </div>)
 }
