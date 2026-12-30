@@ -7,6 +7,7 @@ import { deleteFile, updateMeta } from './actions'
 import { listMedia, FOLDER_LABEL as label } from '@/lib/media'
 import '../../components/phase26.css'
 import '../../components/phase27.css'
+import '../../components/phase47.css'
 export const metadata = { title: 'Médiathèque' }
 export const dynamic = 'force-dynamic'
 const FILTERS = [['', 'Tout'], ['image', 'Images'], ['pdf', 'PDF'], ['doc', 'Documents'], ['audio', 'Audio'], ['video', 'Vidéos']]

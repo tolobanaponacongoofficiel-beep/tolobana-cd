@@ -4,6 +4,7 @@ import ImageUploader from './ImageUploader'
 import ArticleBody from './ArticleBody'
 import { youtubeId } from '@/lib/blocks'
 import './phase35.css'
+import './phase47.css'
 
 const uid = () => Math.random().toString(36).slice(2, 10)
 export const newBlock = type => ({ id: uid(), type, text: '', url: '', caption: '' })
@@ -135,8 +136,8 @@ export default function BlockEditor({ blocks, setBlocks }) {
     const k = keys(b, i), set = p => patch(b.id, p)
     switch (b.type) {
       case 'p': return (<div className="gb-row">
-        <Auto inputRef={el => { refs.current[b.id] = el }} rows={1} value={b.text} onChange={e => typeText(b, e.target.value)} onKeyDown={k} placeholder="Saisir « / » pour choisir un bloc" />
-        {!b.text && <button type="button" className="gb-plus" onClick={() => setIns({ at: i + 1, replaceId: b.id })} aria-label="Ajouter un bloc"><Ic k="plus" s={22} /></button>}</div>)
+        {(!b.text || i === sel) && <button type="button" className="gb-plus" onMouseDown={e => e.preventDefault()} onClick={() => setIns({ at: i + 1, replaceId: b.id })} aria-label="Ajouter un bloc" title="Ajouter un bloc"><Ic k="plus" s={20} /></button>}
+        <Auto inputRef={el => { refs.current[b.id] = el }} rows={1} value={b.text} onChange={e => typeText(b, e.target.value)} onKeyDown={k} placeholder="Saisir « / » pour choisir un bloc" /></div>)
       case 'h2': return <input className="gb-h2" value={b.text} onChange={e => set({ text: e.target.value })} onKeyDown={k} placeholder="Intertitre" maxLength={300} />
       case 'h3': return <input className="gb-h3" value={b.text} onChange={e => set({ text: e.target.value })} onKeyDown={k} placeholder="Sous-titre" maxLength={300} />
       case 'image': return (<>

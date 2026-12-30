@@ -1,0 +1,65 @@
+/* Phase 47 : éditeur de blocs adapté au mobile + Médiathèque compacte */
+/* --- Éditeur : rien ne dépasse de l'écran --- */
+.ed2{grid-template-columns:minmax(0,1fr)!important;min-width:0;max-width:100%}
+.ed2 .ed-bar{gap:8px;flex-wrap:nowrap;border-radius:0}
+.ed2 .ed-add{border-radius:10px;padding:9px 14px;white-space:nowrap}
+.ed2 .ed-hint{min-width:0}
+.ed2 .ed-bar .btn{margin-left:auto;white-space:nowrap;flex:none}
+.ed2 .gb{min-width:0}
+.ed2 .gb-tb{width:auto;max-width:100%;border-radius:10px;gap:2px 4px;padding:3px 6px;border-color:var(--el)}
+html[data-theme=dark] .ed2 .gb-tb{border-color:#2b3850}
+.ed2 .gb-type select{max-width:118px}
+.ed2 .gb-fmt button{font-size:1rem}
+.ed2 .gb-fmt button b,.ed2 .gb-fmt button i{font-size:1.05rem}
+.ed2 .gb-row{align-items:flex-start;gap:10px;min-width:0}
+.ed2 .gb-row textarea{min-width:0}
+/* le « + » est à gauche, comme sur WordPress */
+.ed2 .gb-plus{width:38px;height:38px;border-radius:50%;background:transparent;color:var(--eb);border:2px solid var(--eb);margin-top:3px;transition:background .15s,color .15s}
+.ed2 .gb-plus:hover,.ed2 .gb-plus:active{background:var(--eb);color:#fff}
+html[data-theme=dark] .ed2 .gb-plus{background:transparent;color:#7fb0f0;border-color:#4f93e8}
+html[data-theme=dark] .ed2 .gb-plus:hover{background:#2f6fd0;color:#fff;border-color:#2f6fd0}
+@media(max-width:640px){
+  .ed2 .ed-hint{display:none}
+  .ed2 .gb-type svg{display:none}
+  .ed2 .gb-tb button{width:36px;height:36px}
+  .ed2 .gb-tools,.ed2 .gb-fmt{padding-left:2px}
+  .ed2 .gb-body textarea{font-size:1rem}
+  .ed2 .gap{height:22px}
+}
+
+/* --- Médiathèque : compacte et propre --- */
+html:root body .mt-drop{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;text-align:left;padding:14px 18px;border:1.5px dashed var(--line-2,#c7d0da);border-radius:14px;background:var(--surf-2,#f3f5f8)}
+html:root body .mt-drop>p:first-child{margin:0!important;line-height:1.35}
+html:root body .mt-drop input[type=file]{width:auto;max-width:100%;font-size:.85rem;padding:0;border:0;background:transparent}
+html:root body .mt-drop input[type=file]::file-selector-button{border:0;background:var(--hx,#0f4c9c);color:#fff;font:600 .85rem var(--sans);padding:9px 14px;border-radius:10px;margin-right:10px;cursor:pointer}
+html:root body .mt-prog{flex-basis:100%;margin:0}
+html:root body .mt-bar{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:12px 0 6px;padding-bottom:2px}
+html:root body .mt-bar::-webkit-scrollbar{display:none}
+html:root body .mt-bar>a{flex:none;padding:6px 13px;border:1px solid var(--line-2,#d5dbe5);border-radius:99px;background:transparent;font:600 .8rem var(--sans);color:var(--ink);white-space:nowrap}
+html:root body .mt-bar>a.on{background:var(--hx,#0f4c9c);border-color:var(--hx,#0f4c9c);color:#fff}
+html:root body .mt-bar>.meta{flex:none;font-size:.8rem}
+html:root body .mt-bar form{flex:none;margin-left:auto}
+html:root body .mt-bar form input{width:170px;padding:7px 12px;font-size:.85rem;border-radius:99px}
+html:root body .mt-bar form .btn{padding:7px 12px;border-radius:99px;font-size:.8rem}
+html:root body .mt-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:10px}
+html:root body .mt-item{display:flex!important;flex-direction:column;background:var(--bg,#fff)!important;border:1px solid var(--line);border-radius:14px!important;box-shadow:none!important;overflow:hidden}
+html[data-theme=dark]:root body .mt-item{background:var(--surf-2,#121a28)!important}
+html:root body .mt-th{height:110px;aspect-ratio:auto;flex:none;background:var(--surf-2,#eef2f7)}
+html:root body .mt-th img{width:100%;height:100%;object-fit:cover}
+html:root body .mt-info{padding:9px 10px 10px;gap:3px;min-width:0}
+html:root body .mt-name{font:600 .82rem/1.3 var(--sans)}
+html:root body .mt-info .meta{font-size:.7rem;line-height:1.35;white-space:normal}
+html:root body .mt-act{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:7px}
+html:root body .mt-act .btn{display:block;width:100%;text-align:center;padding:6px 6px!important;font-size:.72rem!important;border-radius:8px;line-height:1.2;white-space:nowrap}
+html:root body .mt-act>form{display:block}
+html:root body .mt-edit{min-width:0}
+html:root body .mt-edit[open]{grid-column:1/-1}
+html:root body .mt-edit summary.btn{display:inline-block}
+html:root body .mt-edit form{display:grid;gap:7px;margin-top:8px}
+html:root body .mt-edit input{padding:7px 9px;font-size:.8rem;border-radius:8px}
+@media(max-width:640px){
+  html:root body .mt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  html:root body .mt-th{height:96px}
+  html:root body .mt-drop{padding:12px 14px}
+  html:root body .mt-bar form input{width:130px}
+}
