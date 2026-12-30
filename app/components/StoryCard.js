@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { saverOn } from '@/lib/saver'
 import StoryActions from './StoryActions'
 import './phase11.css'
+import './phase44.css'
 export function StoryFace({ s, saver }) {
   const bg = saver ? undefined : { backgroundImage: `url("${s.image_url}")` }
   return (
