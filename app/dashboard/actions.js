@@ -7,6 +7,7 @@ import { sanitizeBlocks, blocksToText, firstParagraph, isMediaUrl, isUuid } from
 import { kinshasaToISO } from '@/lib/dates'
 import { isFact } from '@/lib/fact'
 import { saveRevision } from '@/lib/wp'
+import { autoStory } from '@/lib/autostory'
 
 // Vérification des faits (éditeurs). On n'écrit ces colonnes que si nécessaire, pour ne rien casser avant l'exécution de phase10.sql.
 const factFields = (fd, hadBefore) => {
@@ -60,6 +61,7 @@ export async function createArticle(fd) {
     const when = futureDate(fd.get('publish_at'))
     await sb.from('articles').update({ status: 'published', published_at: when || new Date().toISOString() }).eq('id', row.id)
     await sb.from('audit_log').insert({ user_id: user.id, action: when ? 'schedule' : 'publish', target: String(row.id) })
+    if (!when) await autoStory(sb, row.id, user.id)
     revalidatePath('/', 'layout')
   }
   revalidatePath('/dashboard')
@@ -112,6 +114,7 @@ export async function updateArticle(fd) {
   const { error } = await sb.from('articles').update(upd).eq('id', id)
   if (error) redirect(`/dashboard/articles/${id}?err=enregistrement`)
   await sb.from('audit_log').insert({ user_id: user.id, action: intent === 'publish' ? 'publish' : 'article_edit', target: id })
+  if (upd.status === 'published' && old.status !== 'published') await autoStory(sb, id, user.id)
   revalidatePath('/', 'layout'); revalidatePath(`/article/${old.slug}`)
   if (upd.published_at && new Date(upd.published_at).getTime() > Date.now()) redirect('/dashboard/statistiques?ok=programme')
   redirect(`/dashboard/articles?ok=${intent === 'publish' ? 'publie' : intent === 'submit' ? 'soumis' : 'modifie'}`)
@@ -124,6 +127,7 @@ export async function review(fd) {
   const upd = d === 'reject' ? { status: 'rejected' } : { status: 'published', published_at: new Date().toISOString(), is_breaking: d === 'publish_breaking' }
   await sb.from('articles').update(upd).eq('id', fd.get('id'))
   await sb.from('audit_log').insert({ user_id: user.id, action: d, target: String(fd.get('id')) })
+  if (d !== 'reject') await autoStory(sb, fd.get('id'), user.id)
   revalidatePath('/', 'layout')
 }
 
