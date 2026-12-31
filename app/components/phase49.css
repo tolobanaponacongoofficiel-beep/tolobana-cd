@@ -1,0 +1,32 @@
+/* Phase 49 : annonces & offres sous « Restez informé » */
+.an{padding:22px 0 4px}
+.an-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.an-head h2{margin:0;font:800 1.05rem var(--sans,system-ui);letter-spacing:-.01em}
+.an-all{display:inline-flex;align-items:center;gap:5px;font:700 .8rem var(--sans,system-ui);color:#0f4c9c;text-decoration:none}
+.an-all svg{width:14px;height:14px}
+html[data-theme=dark] .an-all{color:#7fb2f2}
+.an-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media(min-width:700px){.an-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.an-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.an-card{display:flex;gap:12px;align-items:flex-start;min-width:0;padding:14px;background:#fff;border:1px solid var(--line,#e2e4e8);border-left:3px solid #0f4c9c;border-radius:10px;color:inherit;text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s}
+.an-card:hover{box-shadow:0 6px 18px rgba(15,76,156,.12);transform:translateY(-1px)}
+html[data-theme=dark] .an-card{background:#131a26;border-color:#232d3f;border-left-color:#2f6fd0}
+.an-card.emploi{border-left-color:#c27a10}.an-card.appel{border-left-color:#6b5bd6}.an-card.deces{border-left-color:#6b7482}
+.an-ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#e8f0fb;color:#0f4c9c}
+.an-ic svg{width:19px;height:19px}
+.an-card.emploi .an-ic{background:#fbf0dc;color:#a8650a}.an-card.appel .an-ic{background:#eeebfb;color:#5a4bc4}.an-card.deces .an-ic{background:#eceef1;color:#5b6472}
+html[data-theme=dark] .an-ic{background:#1a2740;color:#7fb2f2}
+html[data-theme=dark] .an-card.emploi .an-ic{background:#2e2312;color:#e3a64a}
+html[data-theme=dark] .an-card.appel .an-ic{background:#25214a;color:#a99bf2}
+html[data-theme=dark] .an-card.deces .an-ic{background:#1f2430;color:#a2abb8}
+.an-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.an-tag{font:700 .66rem var(--sans,system-ui);letter-spacing:.06em;text-transform:uppercase;color:#6b7482}
+html[data-theme=dark] .an-tag{color:#98a2b3}
+.an-tx b{font:700 .94rem/1.3 var(--sans,system-ui);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.an-meta{font:400 .78rem var(--sans,system-ui);color:#6b7482;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme=dark] .an-meta{color:#98a2b3}
+.an-dl{align-self:flex-start;margin-top:3px;padding:2px 8px;border-radius:999px;background:#fbf0dc;color:#8a5208;font:700 .7rem var(--sans,system-ui)}
+html[data-theme=dark] .an-dl{background:#2e2312;color:#e3a64a}
+html[data-theme=dark] .an-card.emploi{border-left-color:#e3a64a}
+html[data-theme=dark] .an-card.appel{border-left-color:#a99bf2}
+html[data-theme=dark] .an-card.deces{border-left-color:#7a8493}

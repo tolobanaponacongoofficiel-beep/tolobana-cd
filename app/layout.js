@@ -9,6 +9,7 @@ import MainNav from './components/MainNav'
 import { parseMenuLinks } from '@/lib/wp'
 import Script from 'next/script'
 import JoinBlock from './components/JoinBlock'
+import AnnoncesBlock from './components/AnnoncesBlock'
 import PwaRegister from './components/PwaRegister'
 import InstallPrompt from './components/InstallPrompt'
 import { SITE_URL } from '@/lib/site'
@@ -107,6 +108,7 @@ export default async function RootLayout({ children }) {
       <div className="wrap"><AdSlot placement="banner" /></div>
       <div id="contenu" tabIndex={-1} style={{ outline: 'none' }}>{children}</div>
       <JoinBlock channel={channel} phone={set.phone} org={org} />
+      <AnnoncesBlock />
       <Partners />
       <footer className="axf"><div className="wrap">
         <div className="axf-top">

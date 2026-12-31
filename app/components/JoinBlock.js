@@ -17,7 +17,7 @@ export default function JoinBlock({ channel, phone, org }) {
     channel && { k: 'wa', c: 'wa', t: 'WhatsApp', s: 'Suivre la chaîne', a: { href: channel, ...ext } },
     { k: 'send', c: 'tip', t: 'Envoyer une info', s: 'Photo ou vidéo', a: { href: tip, ...ext } },
     { k: 'bell', c: 'al', t: 'Alertes info', s: 'Sur ce téléphone', internal: '/alertes' },
-    { k: 'job', c: 'job', t: 'Offres d’emploi', s: 'Sur Média Congo', a: { href: 'https://www.mediacongo.net/emplois.html', ...ext }, out: true },
+    { k: 'job', c: 'job', t: 'Offres d’emploi', s: 'Postes à pourvoir', internal: '/services/emploi' },
   ].filter(Boolean)
   return (<section className="jn" aria-labelledby="jn-t"><div className="wrap">
     <h2 id="jn-t">Restez informé, participez</h2>
