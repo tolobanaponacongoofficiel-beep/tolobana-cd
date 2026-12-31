@@ -1,0 +1,50 @@
+/* Phase 51 : taux de change élégants, horloge et interrupteur plus petits, animation du menu */
+/* --- Carte taux (accueil) */
+.rx{position:relative;display:grid;gap:10px;overflow:hidden;padding:16px 16px 12px;margin:0 0 14px;border-radius:16px;color:#fff;text-decoration:none;background:linear-gradient(135deg,#0a2a63 0%,#0f4c9c 70%,#1b63c0 100%);box-shadow:0 8px 22px rgba(10,42,99,.22);transition:transform .2s,box-shadow .2s}
+.rx:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(10,42,99,.3)}
+.rx-art{position:absolute;right:-18px;top:-10px;width:128px;height:128px;color:#ffd400;opacity:.16;pointer-events:none;transform:rotate(-8deg)}
+.rx-h{position:relative;display:flex;align-items:center;gap:9px}
+.rx-h b{font:800 .98rem var(--sans,system-ui);letter-spacing:.01em}
+.rx-ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#ffd400}.rx-ic svg{width:18px;height:18px}
+.rx-row{position:relative;display:flex;align-items:center;gap:12px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1)}
+.rx-cur{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#ffd400;color:#0a2a63;font:800 1.05rem Georgia,serif;font-style:normal;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.rx-l{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.rx-l small{font:600 .7rem var(--sans,system-ui);color:#b9cdea;letter-spacing:.05em}
+.rx-l b{font:800 1.28rem var(--sans,system-ui);font-variant-numeric:tabular-nums;color:#fff}.rx-l b em{font:700 .72rem var(--sans,system-ui);font-style:normal;color:#ffd400;margin-left:2px}
+.rx-f{position:relative;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:500 .7rem var(--sans,system-ui);color:#b9cdea}
+.rx-go{font-weight:700;color:#fff}
+html[data-theme=dark] .rx{background:linear-gradient(135deg,#0c1f45 0%,#133a7a 70%,#1a4f9c 100%);box-shadow:0 8px 22px rgba(0,0,0,.4)}
+
+/* --- Page Taux */
+.rate-big.rb2{gap:14px;margin:10px 0 6px}
+.rate-big.rb2 div{position:relative;overflow:hidden;display:grid;gap:4px;padding:20px 20px 18px 82px;border-radius:16px;background:linear-gradient(135deg,#0a2a63,#0f4c9c);box-shadow:0 8px 22px rgba(10,42,99,.2)}
+.rate-big.rb2 div::after{content:"";position:absolute;right:-10px;bottom:-14px;width:120px;height:120px;opacity:.1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%23ffd400' stroke-width='2'%3E%3Crect x='6' y='28' width='108' height='64' rx='8'/%3E%3Ccircle cx='60' cy='60' r='16'/%3E%3Cpath d='M20 44v.01M100 76v.01'/%3E%3C/svg%3E") center/contain no-repeat}
+.rb-cur{position:absolute;left:20px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#ffd400;color:#0a2a63;font:800 1.5rem Georgia,serif;font-style:normal;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.rate-big.rb2 span{font:600 .78rem var(--sans,system-ui);letter-spacing:.05em;text-transform:uppercase;color:#b9cdea}
+.rate-big.rb2 strong{font:800 2rem var(--sans,system-ui);font-variant-numeric:tabular-nums;color:#fff}.rate-big.rb2 strong em{font:700 .9rem var(--sans,system-ui);font-style:normal;color:#ffd400}
+html[data-theme=dark] .rate-big.rb2 div{background:linear-gradient(135deg,#0c1f45,#15407f)}
+.rt .rt-code{display:inline-block;min-width:44px;text-align:center;padding:3px 8px;border-radius:7px;background:#e8f0fb;color:#0f4c9c;font:800 .76rem var(--sans,system-ui);letter-spacing:.04em}
+html[data-theme=dark] .rt .rt-code{background:#1a2740;color:#7fb2f2}
+.rt tbody tr:hover{background:rgba(15,76,156,.05)}
+@media(max-width:520px){.rate-big.rb2 div{padding:16px 16px 15px 74px}.rate-big.rb2 strong{font-size:1.65rem}.rb-cur{left:16px;width:44px;height:44px}}
+
+/* --- Horloge et interrupteur d'en-tête, plus petits */
+html:root body .axh-r .hclk{padding:3px 9px;gap:5px}
+html:root body .axh-r .hclk svg{width:12px;height:12px}
+html:root body .axh-r .hclk-t b{font-size:.7rem}
+html:root body .axh-r .hclk-t small{font-size:.56rem}
+html:root body .axh-r .tsw{width:38px;height:22px}
+html:root body .axh-r .tsw-k{width:16px;height:16px;top:2px;left:2px}
+html:root body .axh-r .tsw-k svg{width:10px;height:10px}
+html:root body .axh-r .tsw.dark .tsw-k{transform:translateX(16px)}
+
+/* --- Menu mobile : ouverture et fermeture animées */
+@keyframes msIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes msOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(28px)}}
+@keyframes msItem{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.msheet{animation:msIn .32s cubic-bezier(.22,.8,.3,1) both}
+.msheet.closing{animation:msOut .24s ease-in both;pointer-events:none}
+.msheet>*{animation:msItem .4s cubic-bezier(.22,.8,.3,1) both}
+.msheet>*:nth-child(1){animation-delay:.04s}.msheet>*:nth-child(2){animation-delay:.08s}.msheet>*:nth-child(3){animation-delay:.12s}.msheet>*:nth-child(4){animation-delay:.16s}.msheet>*:nth-child(5){animation-delay:.2s}.msheet>*:nth-child(6){animation-delay:.24s}
+.msheet-h button{transition:transform .25s}.msheet-h button:active{transform:rotate(90deg) scale(.9)}
+@media(prefers-reduced-motion:reduce){.msheet,.msheet>*,.msheet.closing{animation:none!important}}
