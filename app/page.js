@@ -24,7 +24,7 @@ const SECTIONS = [
   { title: 'Culture et musique', slugs: ['culture', 'musique'] },
 ]
 const fmt = d => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Kinshasa' })
-const Img = ({ a }) => <div className="media">{a.image_url && !saverOn() ? <img className="thumb" src={a.image_url} alt={a.title} /> : <div className="ph">Tolobana Info</div>}</div>
+const Img = ({ a }) => <div className="media">{a.image_url && !saverOn() ? <img loading="lazy" decoding="async" className="thumb" src={a.image_url} alt={a.title} /> : <div className="ph">Tolobana Info</div>}</div>
 const Tag = ({ a }) => <span className="tag">{a.categories?.name}{a.is_demo ? ' · DÉMO' : ''}</span>
 const By = ({ a }) => { const w = a.authors || a.profiles; const n = w?.name; return <span className="meta by">{n && <Avatar name={n} url={w.photo_url} size="sm" />}{n ? `Par ${n} · ` : ''}{fmt(a.published_at)}</span> }
 const Card = ({ a }) => (

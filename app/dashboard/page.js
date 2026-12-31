@@ -13,9 +13,19 @@ export default async function Overview({ searchParams }) {
     sb.from('articles').select('id,title,slug,status,created_at').eq('author_id', user.id).order('created_at', { ascending: false }).limit(30),
     editor ? sb.from('articles').select('id,title,profiles(name),authors(name)').eq('status', 'submitted').order('created_at') : { data: [] },
   ])
+  const { data: me } = await sb.from('profiles').select('name').eq('id', user.id).single()
+  const first = String(me?.name || '').trim().split(/\s+/)[0]
+  const hour = Number(new Date().toLocaleString('fr-FR', { hour: '2-digit', hourCycle: 'h23', timeZone: 'Africa/Kinshasa' }))
+  const hello = hour < 5 || hour >= 18 ? 'Bonsoir' : 'Bonjour'
   const count = s => (mine || []).filter(a => a.status === s).length
   return (<>
-    <div className="dash-head"><h1>Vue d’ensemble</h1><Link href="/dashboard/nouvel-article" className="btn">Écrire un article</Link></div>
+    <div className="welcome"><div><h1>{hello}{first ? `, ${first}` : ''}</h1><p>{editor && queue?.length ? `${queue.length} article(s) attendent votre validation.` : 'Voici l’activité de vos articles.'}</p></div><Link href="/dashboard/nouvel-article" className="btn">Écrire un article</Link></div>
+    <div className="quick">
+      <Link href="/dashboard/nouvel-article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>Nouvel article</Link>
+      <Link href="/dashboard/mediatheque"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="9" cy="9" r="1.5" /><path d="m21 15-5-5L5 21" /></svg>Médiathèque</Link>
+      {editor && <Link href="/dashboard/diffusion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14" /></svg>Diffusion</Link>}
+      {editor && <Link href="/dashboard/statistiques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 3v18h18" /><path d="m7 15 4-4 3 3 6-7" /></svg>Statistiques</Link>}
+    </div>
     {OK[searchParams?.ok] && <p className="notice ok" role="status">{OK[searchParams.ok]}</p>}
     {ERR[searchParams?.err] && <p className="notice bad" role="alert">{ERR[searchParams.err]}</p>}
 

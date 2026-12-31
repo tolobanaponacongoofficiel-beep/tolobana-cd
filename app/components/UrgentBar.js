@@ -13,6 +13,6 @@ export default function UrgentBar({ item, when }) {
     <div className="urg-top"><span><b>URGENT</b>{when && <time>{when}</time>}</span>
       <button type="button" onClick={close} aria-label="Fermer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M5 5l14 14M19 5L5 19" /></svg></button></div>
     <Link href={`/article/${item.slug}`} className="urg-body">
-      {item.image_url && <img src={item.image_url} alt="" />}
+      {item.image_url && <img loading="lazy" decoding="async" src={item.image_url} alt="" />}
       <strong>{item.title}</strong></Link></div>)
 }

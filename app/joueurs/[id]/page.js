@@ -31,7 +31,7 @@ export default async function Player({ params }) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
     <p className="fc-crumb">{p.fc_clubs ? <Link href={`/clubs/${p.fc_clubs.slug}`}>← {p.fc_clubs.name}</Link> : <Link href="/clubs">← Clubs</Link>}</p>
     <section className="club-head">
-      {p.photo_url ? <img src={p.photo_url} alt={p.name} className="pface" style={{ width: 96, height: 96 }} /> : <span className="pface" style={{ width: 96, height: 96, fontSize: '2rem' }}>{p.shirt_number ?? p.name[0]}</span>}
+      {p.photo_url ? <img loading="lazy" decoding="async" src={p.photo_url} alt={p.name} className="pface" style={{ width: 96, height: 96 }} /> : <span className="pface" style={{ width: 96, height: 96, fontSize: '2rem' }}>{p.shirt_number ?? p.name[0]}</span>}
       <div><h1>{p.shirt_number != null ? `${p.shirt_number} · ` : ''}{p.name}</h1>
         <div className="sub">{[POS_ONE[p.position], p.nationality].filter(Boolean).join(' · ')}</div>
         {p.fc_clubs && <p style={{ margin: '8px 0 0' }}><Link href={`/clubs/${p.fc_clubs.slug}`} style={{ color: '#fff', display: 'inline-flex', gap: 8, alignItems: 'center' }}><Crest src={p.fc_clubs.crest_url} name={p.fc_clubs.name} size={24} saver={saver} /> {p.fc_clubs.name}</Link></p>}</div></section>

@@ -14,7 +14,7 @@ export default async function TagPage({ params }) {
     <div className="sec-head"><h1 className="sec">#{tag}</h1></div>
     <div className="grid">{(data || []).map(a => (
       <Link key={a.slug} href={`/article/${a.slug}`} className="card">
-        <div className="media">{a.image_url ? <img className="thumb" src={a.image_url} alt={a.title} /> : <div className="ph">Tolobana Info</div>}</div>
+        <div className="media">{a.image_url ? <img loading="lazy" decoding="async" className="thumb" src={a.image_url} alt={a.title} /> : <div className="ph">Tolobana Info</div>}</div>
         <div className="in"><span className="tag">{a.categories?.name}</span><h3>{a.title}</h3><span className="meta">{fmt(a.published_at)}</span></div></Link>))}</div>
     {!data?.length && <p className="empty">Aucun article avec ce mot-clé.</p>}
   </main>)

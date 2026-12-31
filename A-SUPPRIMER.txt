@@ -1,0 +1,10 @@
+Fichiers inutilisés à supprimer sur GitHub (facultatif, sans risque) :
+app/components/Clock.js
+app/components/MatchDetails.js
+app/components/MobileBar.js
+app/components/NewsletterBox.js
+app/components/ServicesMenu.js
+MobileBar.js            (à la racine)
+phase11.css             (à la racine)
+
+Rangement facultatif : déplacer tous les LISEZMOI-*.md de la racine dans un dossier docs/.

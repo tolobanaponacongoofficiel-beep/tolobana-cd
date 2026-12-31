@@ -26,7 +26,7 @@ export default async function Auteur({ params }) {
       <div className="sec-head"><h2 className="sec">Ses articles ({arts?.length || 0})</h2></div>
       <div className="grid">{(arts || []).map(a => (
         <Link key={a.slug} href={`/article/${a.slug}`} className="card">
-          <div className="media">{a.image_url ? <img className="thumb" src={a.image_url} alt={a.title} /> : <div className="ph">Tolobana Info</div>}</div>
+          <div className="media">{a.image_url ? <img loading="lazy" decoding="async" className="thumb" src={a.image_url} alt={a.title} /> : <div className="ph">Tolobana Info</div>}</div>
           <div className="in"><span className="tag">{a.categories?.name}</span><h3>{a.title}</h3></div></Link>))}</div>
       {!arts?.length && <p className="empty">Aucun article publié pour le moment.</p>}
     </main>)

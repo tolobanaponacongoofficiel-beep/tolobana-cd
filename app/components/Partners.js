@@ -6,7 +6,7 @@ export default async function Partners() {
     <section className="partners"><div className="wrap">
       <h2>Nos partenaires</h2>
       {data?.length ? <div className="partner-row">{data.map(p => {
-        const inner = p.logo_url ? <img src={p.logo_url} alt={p.name} /> : <span>{p.name}</span>
+        const inner = p.logo_url ? <img loading="lazy" decoding="async" src={p.logo_url} alt={p.name} /> : <span>{p.name}</span>
         return p.link_url
           ? <a key={p.id} href={p.link_url} target="_blank" rel="noopener noreferrer sponsored" className="partner">{inner}</a>
           : <div key={p.id} className="partner">{inner}</div>
