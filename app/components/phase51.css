@@ -48,3 +48,37 @@ html:root body .axh-r .tsw.dark .tsw-k{transform:translateX(16px)}
 .msheet>*:nth-child(1){animation-delay:.04s}.msheet>*:nth-child(2){animation-delay:.08s}.msheet>*:nth-child(3){animation-delay:.12s}.msheet>*:nth-child(4){animation-delay:.16s}.msheet>*:nth-child(5){animation-delay:.2s}.msheet>*:nth-child(6){animation-delay:.24s}
 .msheet-h button{transition:transform .25s}.msheet-h button:active{transform:rotate(90deg) scale(.9)}
 @media(prefers-reduced-motion:reduce){.msheet,.msheet>*,.msheet.closing{animation:none!important}}
+
+/* --- Bonne année (retiré automatiquement le 2 janvier 2027) */
+.axh-bw{grid-area:logo;display:flex;align-items:center;gap:12px;min-width:0}
+@media(min-width:901px){html:root body .axh-bw .axh-logo{grid-area:auto}}
+@media(max-width:900px){html:root body .axh-bw .axh-logo{grid-area:logo}}
+.ny{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 9px;border-radius:999px;color:#ffd400;background:linear-gradient(135deg,#0a2a63,#15407f);border:1px solid rgba(255,212,0,.45);box-shadow:0 0 0 0 rgba(255,212,0,.5);animation:nyPulse 2.8s ease-in-out infinite;white-space:nowrap;flex:none}
+.ny svg{width:20px;height:20px;animation:nySpin 6s linear infinite}
+.ny-t{display:flex;flex-direction:column;line-height:1.05}
+.ny-t small{font:600 .6rem var(--sans,system-ui);letter-spacing:.08em;text-transform:uppercase;color:#cfe0f7}
+.ny-t b{font:800 .95rem Georgia,serif;letter-spacing:.06em;color:#ffd400}
+@keyframes nyPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,212,0,.35)}50%{box-shadow:0 0 0 6px rgba(255,212,0,0)}}
+@keyframes nySpin{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(25deg) scale(1.15)}}
+.ny-m{display:none}
+@media(max-width:900px){.axh-bw{display:contents}.ny-d{display:none}.ny-m{display:inline-flex;margin-left:6px;padding:3px 7px 3px 5px;gap:4px;min-width:0;max-width:100%}.ny-m svg{width:13px;height:13px}.ny-m .ny-t small{font-size:.46rem;letter-spacing:.05em}.ny-m .ny-t b{font-size:.8rem}.axh-l{display:flex;align-items:center}}
+@media(prefers-reduced-motion:reduce){.ny,.ny svg{animation:none}}
+
+/* --- Bandeau URGENT, plus élégant */
+@keyframes urgIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes urgDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+html:root body .urg{left:10px;right:10px;bottom:76px;padding:11px 12px 12px;border-radius:16px;background:linear-gradient(135deg,#8f1d17 0%,#c0281f 100%);box-shadow:0 14px 34px rgba(120,16,10,.45),0 0 0 1px rgba(255,255,255,.12) inset;animation:urgIn .45s cubic-bezier(.22,.8,.3,1) both}
+html:root body .urg-top{margin-bottom:9px;font-size:.78rem}
+.urg-l{display:flex;align-items:center;gap:10px;min-width:0}
+html:root body .urg-top .urg-tag{display:inline-flex;align-items:center;gap:6px;margin:0;padding:3px 10px 3px 8px;border-radius:999px;background:#fff;color:#b3221a;font:800 .66rem var(--sans,system-ui);letter-spacing:.1em}
+.urg-tag i{width:7px;height:7px;border-radius:50%;background:#e02b20;animation:urgDot 1.2s ease-in-out infinite}
+html:root body .urg-top time{font:500 .72rem var(--sans,system-ui);color:#ffd9d5;white-space:nowrap}
+html:root body .urg-top button{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.16);padding:0;transition:background .15s}
+html:root body .urg-top button:hover{background:rgba(255,255,255,.28)}
+html:root body .urg-body{grid-template-columns:34% 1fr;gap:12px;align-items:stretch}
+html:root body .urg-body img{aspect-ratio:4/3;border-radius:11px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.urg-tx{display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-width:0}
+html:root body .urg-body strong{font-size:.9rem;line-height:1.3;font-weight:800;-webkit-line-clamp:3}
+.urg-go{display:inline-flex;align-items:center;gap:5px;font:700 .72rem var(--sans,system-ui);color:#ffd400}
+@media(min-width:901px){html:root body .urg{left:16px;right:auto;bottom:16px;width:360px}html:root body .urg-body{grid-template-columns:104px 1fr}html:root body .urg-body img{aspect-ratio:1/1}}
+@media(prefers-reduced-motion:reduce){html:root body .urg,.urg-tag i{animation:none}}

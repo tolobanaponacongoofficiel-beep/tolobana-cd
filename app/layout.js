@@ -11,6 +11,7 @@ import Script from 'next/script'
 import JoinBlock from './components/JoinBlock'
 import AnnoncesBlock from './components/AnnoncesBlock'
 import HeaderClock from './components/HeaderClock'
+import NewYear from './components/NewYear'
 import PwaRegister from './components/PwaRegister'
 import InstallPrompt from './components/InstallPrompt'
 import { SITE_URL } from '@/lib/site'
@@ -94,8 +95,8 @@ export default async function RootLayout({ children }) {
       <RatesBar settings={set} />
       <header className="axh">
         <div className="wrap axh-in">
-          <div className="axh-l"><HeaderSearch /></div>
-          <Link href="/" className="brand axh-logo" aria-label={org}><img src="/logo.png" alt={org} /></Link>
+          <div className="axh-l"><HeaderSearch /><NewYear className="ny-m" /></div>
+          <div className="axh-bw"><NewYear className="ny-d" /><Link href="/" className="brand axh-logo" aria-label={org}><img src="/logo.png" alt={org} /></Link></div>
           <div className="axh-nav">
             <MainNav
               primary={[{ href: '/', label: 'La Une' }, { href: '/en-continu', label: 'En continu' }, { href: '/direct-foot', label: 'Direct Foot' }, { href: '/sport', label: 'Sport' }, ...list.slice(0, MAIN_COUNT).map(c => ({ href: `/?rubrique=${c.slug}`, label: c.name })), ...extra]}
