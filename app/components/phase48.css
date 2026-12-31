@@ -6,11 +6,11 @@ html:root body .axf-brand img{background:#fff6d9!important}
 html:root body .mine-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
 html:root body .mine-head h2{margin:0}
 html:root body .mine-all{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;font-weight:700;color:var(--hx);text-decoration:none}
-html:root body .mine-row{display:flex;align-items:center;gap:10px}
-html:root body .mine-row .mine-t{flex:1 1 auto;min-width:0}
-html:root body .mine-row .mine-t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.92rem}
-html:root body .mine-row .chip{flex:none}
+html:root body .dash .qrow.mine-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;flex-wrap:nowrap}
+html:root body .dash .qrow.mine-row .mine-t{min-width:0;display:block}
+html:root body .dash .qrow.mine-row .mine-t b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;overflow-wrap:anywhere;font-size:.9rem;line-height:1.35}
+html:root body .dash .qrow.mine-row .chip{justify-self:end}
 html:root body .mine-edit{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;min-width:34px;padding:0 10px;border-radius:999px;border:1px solid var(--line-2,var(--line));background:transparent;color:var(--hx);font-size:.76rem;font-weight:700;text-decoration:none;transition:background .15s,border-color .15s}
 html:root body .mine-edit:hover{background:var(--hx-soft);border-color:var(--hx)}
 html[data-theme=dark]:root body .mine-edit,html[data-theme=dark]:root body .mine-all{color:#7fb2f2}
-@media(max-width:560px){html:root body .mine-edit{padding:0;width:34px}html:root body .mine-edit span{display:none}html:root body .mine-row{gap:8px}}
+@media(max-width:560px){html:root body .mine-edit{padding:0;width:34px}html:root body .mine-edit span{display:none}html:root body .dash .qrow.mine-row{gap:8px}}
