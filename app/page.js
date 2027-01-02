@@ -9,6 +9,7 @@ import EnContinu from './components/EnContinu'
 import StoriesStrip from './components/StoriesStrip'
 import WeatherWidget from './components/WeatherWidget'
 import RateWidget from './components/RateWidget'
+import './components/phase54.css'
 import AgendaMini from './components/AgendaMini'
 import SportMini from './components/SportMini'
 import { saverOn } from '@/lib/saver'
@@ -108,7 +109,7 @@ export default async function Home({ searchParams }) {
             <div className="grid4">{s.items.map(a => <Card key={a.slug} a={a} />)}</div></section>))}
         </div>
         <aside><AdSlot placement="sidebar" />{!hide.has('weather') && <WeatherWidget />}{!hide.has('rates') && <RateWidget />}{!hide.has('sport') && <SportMini />}{!hide.has('agenda') && <AgendaMini />}{!hide.has('poll') && <TodayPoll />}{!hide.has('most') && most?.length > 0 && <div className="most"><h2>Les plus lus</h2>
-          <ol>{most.map(a => <li key={a.slug}><Link href={`/article/${a.slug}`}>{a.title}<br /><span className="meta">{a.views} lecture{a.views > 1 ? 's' : ''}</span></Link></li>)}</ol></div>}</aside>
+          <ol className="mo">{most.map(a => { const mx = Math.max(...most.map(x => x.views || 0), 1); return <li key={a.slug}><Link href={`/article/${a.slug}`}><span className="mo-t">{a.title}</span><span className="mo-m"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>{a.views} lecture{a.views > 1 ? 's' : ''}<i style={{ width: `${Math.max(8, Math.round(((a.views || 0) / mx) * 100))}%` }} /></span></Link></li> })}</ol></div>}</aside>
       </div>
     </main>)
 }
