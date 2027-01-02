@@ -10,6 +10,7 @@ import StoriesStrip from './components/StoriesStrip'
 import WeatherWidget from './components/WeatherWidget'
 import RateWidget from './components/RateWidget'
 import './components/phase54.css'
+import './components/phase55.css'
 import AgendaMini from './components/AgendaMini'
 import SportMini from './components/SportMini'
 import { saverOn } from '@/lib/saver'
@@ -91,9 +92,9 @@ export default async function Home({ searchParams }) {
         <Link href={`/article/${hero.slug}`} className="hero-main"><Img a={hero} />
           <div className="hero-text"><Tag a={hero} /><h1><span className="hl">{hero.title}</span></h1><p>{hero.summary}</p><span className="meta by"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>{fmt(hero.published_at)}</span></div></Link>
         <aside className="axb" aria-label="En continu">
-          <Link href="/en-continu" className="axb-h"><h2>En continu</h2><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></Link>
+          <Link href="/en-continu" className="axb-h"><h2><i className="axb-live" aria-hidden="true" />En continu</h2><span className="axb-go" aria-label="Tout voir"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></Link>
           <ol>{flow.map(a => (<li key={a.slug}><time className="axb-t" dateTime={a.published_at}>{hhmm(a.published_at)}</time>
-            <div><span className="axb-m">{dayShort(a.published_at)}{a.categories?.name ? ` · ${a.categories.name}` : ''}</span>
+            <div><span className="axb-m">{a.categories?.name && <b>{a.categories.name}</b>}<span>{dayShort(a.published_at)}</span></span>
               <Link href={`/article/${a.slug}`}><h3>{a.title}</h3></Link></div></li>))}</ol>
         </aside>
       </section>}
