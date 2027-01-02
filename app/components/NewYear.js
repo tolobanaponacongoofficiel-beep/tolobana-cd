@@ -1,5 +1,5 @@
-// Badge « Bonne année » : affiché du 25 décembre 2026 jusqu'au 2 janvier 2027 à 00h00 (heure de Kinshasa), puis retiré automatiquement.
-const FROM = Date.parse('2026-12-25T00:00:00+01:00'), TO = Date.parse('2027-01-02T00:00:00+01:00')
+// Badge « Bonne année » : affiché du 25 décembre 2026 jusqu'au 11 janvier 2027 à 00h00 (heure de Kinshasa), puis retiré automatiquement.
+const FROM = Date.parse('2026-12-25T00:00:00+01:00'), TO = Date.parse('2027-01-11T00:00:00+01:00')
 export default function NewYear({ className = '' }) {
   const t = Date.now()
   if (t < FROM || t >= TO) return null

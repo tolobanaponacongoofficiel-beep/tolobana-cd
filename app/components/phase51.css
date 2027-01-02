@@ -82,3 +82,10 @@ html:root body .urg-body strong{font-size:.9rem;line-height:1.3;font-weight:800;
 .urg-go{display:inline-flex;align-items:center;gap:5px;font:700 .72rem var(--sans,system-ui);color:#ffd400}
 @media(min-width:901px){html:root body .urg{left:16px;right:auto;bottom:16px;width:360px}html:root body .urg-body{grid-template-columns:104px 1fr}html:root body .urg-body img{aspect-ratio:1/1}}
 @media(prefers-reduced-motion:reduce){html:root body .urg,.urg-tag i{animation:none}}
+
+/* Badge Bonne année : même gabarit que l'horloge ; heure avec secondes */
+html:root body .ny{padding:3px 9px 3px 7px;gap:5px}
+html:root body .ny svg{width:13px;height:13px}
+html:root body .ny-t small{font-size:.5rem}
+html:root body .ny-t b{font-size:.74rem}
+html:root body .axh-r .hclk-t b{min-width:4.6em;text-align:right}
